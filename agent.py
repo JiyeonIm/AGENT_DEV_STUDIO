@@ -16,7 +16,6 @@ SYSTEM_PROMPT = (
 
 
 def build_agent(model=None):
-    # TODO(Q4): 도메인 함수를 Tool로 등록하고 ChatOpenAI에 bind_tools로 연결한다.
     tools = [tool(func) for func in DOMAIN_TOOLS]
 
     if model is None:
@@ -24,7 +23,6 @@ def build_agent(model=None):
 
     model_with_tools = model.bind_tools(tools)
 
-    # TODO(Q4): MessagesState를 받아 모델을 호출하고 응답 메시지를 반환하는 노드를 작성한다.
     def model_node(state: MessagesState):
         messages = [SystemMessage(content=SYSTEM_PROMPT)] + state["messages"]
 
@@ -32,7 +30,6 @@ def build_agent(model=None):
 
         return {"messages": [response]}
 
-    # TODO(Q4): 마지막 AI 응답에 tool_calls가 있으면 tools, 없으면 END를 선택한다.
     def route(state: MessagesState):
         last_message = state["messages"][-1]
 
@@ -41,7 +38,6 @@ def build_agent(model=None):
 
         return END
     
-    # TODO(Q4): START → 모델, 모델 → 도구 또는 END, 도구 → 모델을 연결하고 컴파일한다.
     graph = StateGraph(MessagesState)
 
     graph.add_node("model", model_node)
@@ -52,4 +48,3 @@ def build_agent(model=None):
     graph.add_edge("tools", "model")
 
     return graph.compile()
-    raise NotImplementedError("agent.py의 LangGraph TODO를 작성하세요.")

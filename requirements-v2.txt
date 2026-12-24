@@ -1,0 +1,9 @@
+langgraph>=1,<2
+langchain-openai
+langchain-community
+langchain-chroma
+langchain-text-splitters
+pypdf
+rank-bm25
+sentence-transformers
+python-dotenv

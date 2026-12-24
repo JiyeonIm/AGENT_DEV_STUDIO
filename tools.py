@@ -121,6 +121,3 @@ def update_issue_status(issue_id: str, new_status: str) -> dict:
 
 
 DOMAIN_TOOLS = (list_issues, create_issue, update_issue_status)
-
-
-print(update_issue_status("ISSUE-001", "DONE"))

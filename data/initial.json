@@ -1,0 +1,31 @@
+{
+  "projects": [
+    {
+      "id": "PROJ-001",
+      "name": "학습 관리 서비스"
+    }
+  ],
+  "issues": [
+    {
+      "id": "ISSUE-001",
+      "project_id": "PROJ-001",
+      "title": "로그인 요구사항",
+      "status": "TODO",
+      "priority": "HIGH"
+    },
+    {
+      "id": "ISSUE-002",
+      "project_id": "PROJ-001",
+      "title": "출석 화면",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM"
+    },
+    {
+      "id": "ISSUE-003",
+      "project_id": "PROJ-001",
+      "title": "초기 화면",
+      "status": "DONE",
+      "priority": "LOW"
+    }
+  ]
+}
